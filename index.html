@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro General - Dark UI</title>
+    <style>
+        /* Importar fuente moderna tipo 'Inter' o usar sistema */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-body: #0a0a0a;
+            --bg-card: #111318;
+            --bg-input: #1a1d24;
+            --border-color: #2a2f3a;
+            --text-main: #ffffff;
+            --text-muted: #8b949e;
+            --primary-color: #6366f1; /* Púrpura/Índigo del botón */
+            --primary-hover: #4f46e5;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(circle at top center, rgba(30, 40, 60, 0.4) 0%, var(--bg-body) 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -0.03em;
+        }
+
+        .header-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .contenedor {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Cambiar color del placeholder */
+        input::placeholder { color: #555; }
+
+        .botones {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:active { transform: scale(0.98); }
+
+        .btn-primario {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primario:hover { background-color: var(--primary-hover); }
+
+        .btn-secundario {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secundario:hover {
+            background-color: var(--bg-input);
+            border-color: #555;
+        }
+
+        .mensaje {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .error { background-color: rgba(239, 68, 68, 0.1); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.2); }
+        .exito { background-color: rgba(16, 185, 129, 0.1); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        hr { border: 0; border-top: 1px solid var(--border-color); margin: 30px 0; }
+
+        .total-box {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, rgba(99,102,241,0.1) 0%, rgba(99,102,241,0.05) 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            display: none; /* Se oculta hasta calcular */
+        }
+
+        .registro-item {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.2s;
+        }
+
+        .registro-item:hover { border-color: #444; }
+
+        .reg-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; padding-bottom: 8px; margin-bottom: 4px;}
+        .reg-user { font-weight: 600; font-size: 1rem; color: #fff; }
+        .reg-badge { background: #222; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; color: var(--text-muted); border: 1px solid #333;}
+        .reg-desc { color: #d1d5db; font-size: 0.9rem; line-height: 1.5;}
+        .reg-footer { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;}
+        .reg-cost { color: #fff; font-weight: 700; }
+        
+        #contenedorRegistros { width: 100%; max-width: 550px; }
+    </style>
+</head>
+<body>
+
+<div class="header-text">
+    <h2>Registro General</h2>
+    <p>Ingresa los datos del sistema para el cálculo de impacto</p>
+</div>
+
+<div class="contenedor">
+    <div id="cajaMensaje" class="mensaje" style="display: none;"></div>
+
+    <form id="formulario">
+        <div class="form-group">
+            <label for="usuario">Usuario (Solo letras):</label>
+            <input type="text" id="usuario" placeholder="Ej. Juan Perez" autocomplete="off">
+        </div>
+        
+        <div class="form-group">
+            <label for="area">Área:</label>
+            <select id="area">
+                <option value="" disabled selected>Seleccione un área...</option>
+                <option value="Sistemas">Sistemas / IT</option>
+                <option value="Contabilidad">Contabilidad y Finanzas</option>
+                <option value="Recursos Humanos">Recursos Humanos</option>
+                <option value="Operaciones">Operaciones</option>
+                <option value="Ventas">Ventas y Marketing</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="descripcion">Descripción del registro:</label>
+            <input type="text" id="descripcion" placeholder="Detalle breve..." autocomplete="off">
+        </div>
+        
+        <div class="form-group">
+            <label for="impacto">Nivel de Impacto:</label>
+            <select id="impacto">
+                <option value="" disabled selected>Seleccione el impacto...</option>
+                <option value="Crítico">🔴 Crítico</option>
+                <option value="Alto">🟠 Alto</option>
+                <option value="Medio">🟡 Medio</option>
+                <option value="Bajo">🟢 Bajo</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="costo">Costo ($):</label>
+            <input type="number" id="costo" placeholder="0.00" step="0.01">
+        </div>
+
+        <div class="botones">
+            <button type="button" id="btnListar" class="btn-secundario">Listar Datos</button>
+            <button type="button" id="btnCalcular" class="btn-secundario">Calcular Total</button>
+            <button type="submit" class="btn-primario">Agregar Registro</button>
+        </div>
+    </form>
+</div>
+
+<div id="contenedorRegistros">
+    <hr>
+    <div id="salidaTotal" class="total-box"></div>
+    <div id="salida"></div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        
+        const form = document.getElementById("formulario");
+        const btnCalcular = document.getElementById("btnCalcular");
+        const btnListar = document.getElementById("btnListar");
+        const contenedorSalida = document.getElementById("salida");
+        const contenedorTotal = document.getElementById("salidaTotal");
+        const cajaMensaje = document.getElementById("cajaMensaje");
+
+        const mostrarMensaje = (texto, tipo) => {
+            cajaMensaje.textContent = texto;
+            cajaMensaje.className = `mensaje ${tipo}`;
+            cajaMensaje.style.display = "flex";
+            setTimeout(() => {
+                cajaMensaje.style.display = "none";
+            }, 3500);
+        };
+
+        const obtenerDatos = () => JSON.parse(localStorage.getItem("registrosDark")) || [];
+        const guardarDatos = (datos) => localStorage.setItem("registrosDark", JSON.stringify(datos));
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); 
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const area = document.getElementById("area").value;
+            const descripcion = document.getElementById("descripcion").value.trim();
+            const impacto = document.getElementById("impacto").value;
+            const costoString = document.getElementById("costo").value.trim();
+
+            if(!usuario || !area || !descripcion || !impacto || !costoString){
+                mostrarMensaje("⚠️ Error: Todos los campos son obligatorios.", "error");
+                return;
+            }
+
+            // NUEVA VALIDACIÓN: Solo letras y espacios para el usuario
+            const regexLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
+            if(!regexLetras.test(usuario)) {
+                mostrarMensaje("⚠️ Error: El nombre de usuario no debe contener números ni símbolos.", "error");
+                return;
+            }
+
+            const costo = parseFloat(costoString);
+            if(isNaN(costo) || costo < 0){
+                mostrarMensaje("⚠️ Error: El costo debe ser un número positivo.", "error");
+                return;
+            }
+
+            let registros = obtenerDatos();
+
+            const existe = registros.some(reg => reg.usuario.toLowerCase() === usuario.toLowerCase() && reg.descripcion === descripcion);
+            if(existe) {
+                mostrarMensaje("⚠️ Error: Este registro ya existe.", "error");
+                return;
+            }
+
+            const nuevoRegistro = { usuario, area, descripcion, impacto, costo };
+            registros.push(nuevoRegistro);
+            guardarDatos(registros);
+
+            mostrarMensaje("✨ ¡Registro guardado exitosamente!", "exito");
+            form.reset(); 
+            contenedorSalida.innerHTML = "";
+            contenedorTotal.style.display = "none";
+        });
+
+        btnCalcular.addEventListener("click", () => {
+            const registros = obtenerDatos();
+            contenedorSalida.innerHTML = ""; 
+            
+            if(registros.length === 0){
+                mostrarMensaje("No hay datos para calcular.", "error");
+                contenedorTotal.style.display = "none";
+                return;
+            }
+
+            const total = registros.reduce((acumulador, reg) => acumulador + reg.costo, 0);
+
+            contenedorTotal.textContent = `Impacto Económico Total: $${total.toFixed(2)}`;
+            contenedorTotal.style.display = "block";
+        });
+
+        btnListar.addEventListener("click", () => {
+            const registros = obtenerDatos();
+            contenedorSalida.innerHTML = "";
+            contenedorTotal.style.display = "none";
+
+            if(registros.length === 0){
+                mostrarMensaje("No hay registros guardados.", "error");
+                return;
+            }
+
+            // Creación de tarjetas al estilo Dark UI, protegiendo contra XSS
+            registros.forEach(reg => {
+                const divCard = document.createElement("div");
+                divCard.className = "registro-item";
+                
+                // Header de la tarjeta (Usuario y Badge de Área)
+                const divHeader = document.createElement("div");
+                divHeader.className = "reg-header";
+                
+                const spanUser = document.createElement("span");
+                spanUser.className = "reg-user";
+                spanUser.textContent = reg.usuario;
+                
+                const spanBadge = document.createElement("span");
+                spanBadge.className = "reg-badge";
+                spanBadge.textContent = reg.area;
+
+                divHeader.appendChild(spanUser);
+                divHeader.appendChild(spanBadge);
+
+                // Descripción
+                const pDesc = document.createElement("div");
+                pDesc.className = "reg-desc";
+                pDesc.textContent = reg.descripcion;
+
+                // Footer de la tarjeta (Impacto y Costo)
+                const divFooter = document.createElement("div");
+                divFooter.className = "reg-footer";
+
+                const spanImpacto = document.createElement("span");
+                spanImpacto.textContent = `Impacto: ${reg.impacto}`;
+
+                const spanCosto = document.createElement("span");
+                spanCosto.className = "reg-cost";
+                spanCosto.textContent = `$${reg.costo.toFixed(2)}`;
+
+                divFooter.appendChild(spanImpacto);
+                divFooter.appendChild(spanCosto);
+
+                // Ensamblar
+                divCard.appendChild(divHeader);
+                divCard.appendChild(pDesc);
+                divCard.appendChild(divFooter);
+
+                contenedorSalida.appendChild(divCard);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
